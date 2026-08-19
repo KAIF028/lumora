@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Your Cart — LUMORA</title>
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="css/style.css">
+
+    <style>
+
+        /* =================================================
+           CART PAGE
+        ================================================= */
+
+        .cart-page {
+            padding: 140px 0 110px;
+        }
+
+        .cart-header {
+            margin-bottom: 55px;
+        }
+
+        .cart-header span {
+            color: #b98b5f;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .cart-header h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(60px, 9vw, 105px);
+            font-weight: 500;
+            line-height: .85;
+            margin-top: 18px;
+        }
+
+        .cart-header h1 em {
+            color: #b98b5f;
+            font-style: italic;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 70px;
+            align-items: start;
+        }
+
+        /* CART ITEMS */
+
+        .cart-items {
+            border-top: 1px solid #ddd;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 25px;
+            align-items: center;
+            padding: 25px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-item-image {
+            width: 120px;
+            height: 145px;
+            background: #f1eee8;
+            overflow: hidden;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        .cart-item-category {
+            color: #b98b5f;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 7px 0 20px;
+        }
+
+        .cart-item-price {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .cart-quantity {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            width: fit-content;
+            margin-top: 15px;
+        }
+
+        .cart-quantity button {
+            width: 34px;
+            height: 34px;
+            border: 0;
+            background: #fff;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .cart-quantity span {
+            width: 35px;
+            text-align: center;
+            font-size: 10px;
+        }
+
+        .cart-item-total {
+            text-align: right;
+        }
+
+        .cart-item-total strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .remove-item {
+            border: 0;
+            background: transparent;
+            color: #888;
+            cursor: pointer;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: underline;
+        }
+
+        .remove-item:hover {
+            color: #111;
+        }
+
+        /* EMPTY CART */
+
+        .empty-cart {
+            display: none;
+            text-align: center;
+            padding: 80px 20px;
+            border: 1px solid #ddd;
+        }
+
+        .empty-cart h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 45px;
+            font-weight: 500;
+        }
+
+        .empty-cart p {
+            color: #777;
+            font-size: 11px;
+            margin: 15px 0 30px;
+        }
+
+        /* SUMMARY */
+
+        .cart-summary {
+            position: sticky;
+            top: 30px;
+            background: #f5f1ea;
+            padding: 35px;
+        }
+
+        .cart-summary h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 34px;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+            font-size: 10px;
+        }
+
+        .summary-row span:last-child {
+            font-weight: 600;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 25px 0;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .shipping-note {
+            color: #777;
+            font-size: 9px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            height: 52px;
+            border: 0;
+            background: #111;
+            color: #fff;
+            cursor: pointer;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            transition: .3s;
+        }
+
+        .checkout-btn:hover {
+            background: #b98b5f;
+        }
+
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 900px) {
+
+            .cart-layout {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .cart-summary {
+                position: static;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .cart-page {
+                padding-top: 100px;
+            }
+
+            .cart-item {
+                grid-template-columns: 90px 1fr;
+                gap: 15px;
+            }
+
+            .cart-item-image {
+                width: 90px;
+                height: 115px;
+            }
+
+            .cart-item-info h3 {
+                font-size: 17px;
+            }
+
+            .cart-item-total {
+                grid-column: 2;
+                text-align: left;
+            }
+
+            .cart-summary {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar"
+    style="background:#111; position:relative;">
+
+    <div class="container nav-container">
+
+        <a href="index.html"
+            class="logo">
+            LUMORA
+        </a>
+
+        <nav class="nav-menu"
+            id="navMenu">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="shop.html">
+                Shop
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <button
+                class="search-btn"
+                id="searchBtn">
+
+                ⌕
+
+            </button>
+
+            <a href="cart.html"
+                class="cart-btn">
+
+                Cart
+
+                <span id="cartCount">
+                    0
+                </span>
+
+            </a>
+
+        </div>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     SEARCH PANEL
+===================================================== -->
+
+<div class="search-panel"
+    id="searchPanel">
+
+    <div class="container">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products...">
+
+        <button id="closeSearch">
+            ×
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     CART
+===================================================== -->
+
+<main class="cart-page">
+
+    <div class="container">
+
+        <div class="cart-header">
+
+            <span>
+                YOUR LUMORA BAG
+            </span>
+
+            <h1>
+                YOUR
+                <em>CART.</em>
+            </h1>
+
+        </div>
+
+
+        <div class="cart-layout">
+
+
+            <!-- CART ITEMS -->
+
+            <div>
+
+                <div
+                    class="cart-items"
+                    id="cartItems">
+
+                    <!-- JS INSERTS PRODUCTS HERE -->
+
+                </div>
+
+
+                <!-- EMPTY -->
+
+                <div
+                    class="empty-cart"
+                    id="emptyCart">
+
+                    <h2>
+                        YOUR CART IS EMPTY.
+                    </h2>
+
+                    <p>
+                        Discover something you'll love.
+                    </p>
+
+                    <a
+                        href="shop.html"
+                        class="btn btn-dark">
+
+                        START SHOPPING
+                        <span>→</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUMMARY -->
+
+            <aside
+                class="cart-summary">
+
+                <h2>
+                    SUMMARY
+                </h2>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <span id="subtotal">
+                        $0.00
+                    </span>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Shipping
+                    </span>
+
+                    <span id="shipping">
+                        $0.00
+                    </span>
+
+                </div>
+
+
+                <div class="summary-total">
+
+                    <span>
+                        TOTAL
+                    </span>
+
+                    <span id="cartTotal">
+                        $0.00
+                    </span>
+
+                </div>
+
+
+                <p class="shipping-note">
+
+                    Free shipping on orders over $100.
+                    Standard delivery takes 3–7 business
+                    days.
+
+                </p>
+
+
+                <button
+                    class="checkout-btn"
+                    id="checkoutBtn">
+
+                    PROCEED TO CHECKOUT
+
+                </button>
+
+
+                <a
+                    href="shop.html"
+                    class="continue-shopping">
+
+                    ← CONTINUE SHOPPING
+
+                </a>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <div class="container footer-grid">
+
+        <div class="footer-brand">
+
+            <a href="index.html"
+                class="logo">
+
+                LUMORA
+
+            </a>
+
+            <p>
+                Modern essentials designed
+                for everyday living.
+            </p>
+
+            <div class="social-links">
+
+                <a href="#">IG</a>
+                <a href="#">FB</a>
+                <a href="#">PIN</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>
+                SHOP
+            </h4>
+
+            <a href="shop.html">
+                All Products
+            </a>
+
+            <a href="shop.html?category=clothing">
+                Clothing
+            </a>
+
+            <a href="shop.html?category=footwear">
+                Footwear
+            </a>
+
+            <a href="shop.html?category=accessories">
+                Accessories
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>
+                COMPANY
+            </h4>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+            <a href="#">
+                Shipping
+            </a>
+
+            <a href="#">
+                Returns
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>
+                SUPPORT
+            </h4>
+
+            <a href="#">
+                FAQ
+            </a>
+
+            <a href="#">
+                Privacy
+            </a>
+
+            <a href="#">
+                Terms
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="container footer-bottom">
+
+        <p>
+            © 2026 LUMORA. All rights reserved.
+        </p>
+
+        <p>
+            Concept project by Apex Tech Lab.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>

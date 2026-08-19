@@ -1,0 +1,149 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | LUMORA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">LUMORA</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="page-hero">
+        <p class="section-label">GET IN TOUCH</p>
+        <h1>We'd Love<br>To Hear From You.</h1>
+        <p>
+            Have a question about an order, product or anything else?
+            Send us a message.
+        </p>
+    </section>
+
+    <section class="contact-section">
+
+        <div class="contact-info">
+
+            <p class="section-label">CONTACT DETAILS</p>
+
+            <h2>Let's Talk.</h2>
+
+            <p>
+                Our support team is here to help with your
+                questions and orders.
+            </p>
+
+            <div class="contact-detail">
+                <span>Email</span>
+                <strong>hello@lumora.com</strong>
+            </div>
+
+            <div class="contact-detail">
+                <span>Phone</span>
+                <strong>+1 (800) 555-0198</strong>
+            </div>
+
+            <div class="contact-detail">
+                <span>Hours</span>
+                <strong>Mon – Fri, 9AM – 6PM</strong>
+            </div>
+
+        </div>
+
+        <form class="contact-form" onsubmit="sendMessage(event)">
+
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input
+                    type="text"
+                    id="subject"
+                    placeholder="How can we help?"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea
+                    id="message"
+                    rows="6"
+                    placeholder="Write your message..."
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit" class="btn primary-btn">
+                Send Message
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div>
+            <h3>LUMORA</h3>
+            <p>Timeless essentials designed for modern living.</p>
+        </div>
+
+        <div>
+            <p>© 2026 LUMORA. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+function sendMessage(event) {
+    event.preventDefault();
+
+    alert("Thank you! Your message has been received.");
+
+    event.target.reset();
+}
+</script>
+
+</body>
+</html>
+```

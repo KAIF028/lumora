@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop — LUMORA</title>
+
+    <meta name="description"
+        content="Shop premium clothing, footwear and accessories from LUMORA.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* SHOP PAGE */
+
+        .shop-hero {
+            background: #111;
+            color: #fff;
+            padding: 170px 0 90px;
+        }
+
+        .shop-hero span {
+            color: #b98b5f;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .shop-hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(65px, 10vw, 120px);
+            font-weight: 500;
+            line-height: .85;
+            margin-top: 20px;
+        }
+
+        .shop-hero h1 em {
+            color: #d5b18d;
+            font-style: italic;
+        }
+
+        .shop-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 35px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .categories-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            border: 1px solid #ccc;
+            background: transparent;
+            padding: 10px 17px;
+            cursor: pointer;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: .3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #111;
+            color: #fff;
+            border-color: #111;
+        }
+
+        .sort-select {
+            border: 1px solid #ccc;
+            background: #fff;
+            padding: 10px 35px 10px 12px;
+            outline: none;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .shop-count {
+            color: #777;
+            font-size: 10px;
+            margin: 30px 0 20px;
+        }
+
+        .shop-products {
+            padding: 20px 0 110px;
+        }
+
+        .shop-product-card.hidden {
+            display: none;
+        }
+
+        .shop-search {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .shop-search input {
+            width: 280px;
+            border: 0;
+            border-bottom: 1px solid #111;
+            padding: 12px 0;
+            outline: none;
+            font-size: 11px;
+        }
+
+        .no-products {
+            display: none;
+            text-align: center;
+            padding: 80px 0;
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+
+            .shop-toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .sort-select {
+                width: 100%;
+            }
+
+            .shop-search {
+                justify-content: stretch;
+            }
+
+            .shop-search input {
+                width: 100%;
+            }
+
+            .shop-hero {
+                padding: 140px 0 70px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar" style="background:#111; position:relative;">
+
+    <div class="container nav-container">
+
+        <a href="index.html" class="logo">
+            LUMORA
+        </a>
+
+        <nav class="nav-menu" id="navMenu">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="shop.html" class="active">
+                Shop
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <button class="search-btn"
+                id="searchBtn"
+                aria-label="Search">
+                ⌕
+            </button>
+
+            <a href="cart.html" class="cart-btn">
+                Cart
+                <span id="cartCount">0</span>
+            </a>
+
+        </div>
+
+        <button class="menu-toggle"
+            id="menuToggle">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ================= SEARCH PANEL ================= -->
+
+<div class="search-panel" id="searchPanel">
+
+    <div class="container">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products...">
+
+        <button id="closeSearch">
+            ×
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= SHOP HERO ================= -->
+
+<section class="shop-hero">
+
+    <div class="container">
+
+        <span>
+            THE LUMORA COLLECTION
+        </span>
+
+        <h1>
+            SHOP
+            <em>ALL.</em>
+        </h1>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SHOP ================= -->
+
+<main>
+
+    <div class="container">
+
+
+        <!-- SEARCH -->
+
+        <div class="shop-search">
+
+            <input
+                type="search"
+                id="productSearch"
+                placeholder="Search products...">
+
+        </div>
+
+
+        <!-- TOOLBAR -->
+
+        <div class="shop-toolbar">
+
+            <div class="categories-filter">
+
+                <button
+                    class="filter-btn active"
+                    data-category="all">
+                    ALL
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-category="clothing">
+                    CLOTHING
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-category="footwear">
+                    FOOTWEAR
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-category="accessories">
+                    ACCESSORIES
+                </button>
+
+            </div>
+
+
+            <select
+                class="sort-select"
+                id="sortProducts">
+
+                <option value="default">
+                    Sort: Featured
+                </option>
+
+                <option value="low">
+                    Price: Low to High
+                </option>
+
+                <option value="high">
+                    Price: High to Low
+                </option>
+
+                <option value="name">
+                    Name: A-Z
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <p class="shop-count"
+            id="shopCount">
+            Showing 12 products
+        </p>
+
+
+        <!-- PRODUCTS -->
+
+        <section class="shop-products">
+
+            <div class="product-grid"
+                id="productGrid">
+
+
+                <!-- 01 -->
+
+                <article
+                    class="product-card shop-product-card"
+                    data-category="clothing"
+                    data-name="Essential Cotton Tee"
+                    data-price="48">
+
+                    <a href="product.html?id=1"
+                        class="product-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85"
+                            alt="Essential Cotton Tee">
+
+                        <span class="product-tag">
+                            BESTSELLER
+                        </span>
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <div>
+                            <h3>
+                                Essential Cotton Tee
+                            </h3>
+
+                            <p>
+                                Clothing
+                            </p>
+                        </div>
+
+                        <strong>
+                            $48
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="add-cart"
+                        data-id="1"
+                        data-name="Essential Cotton Tee"
+                        data-price="48"
+                        data-image="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85">
+
+                        ADD TO CART
+                        <span>+</span>
+
+                    </button>
+
+                </article>
+
+
+                <!-- 02 -->
+
+                <article
+                    class="product-card shop-product-card"
+                    data-category="clothing"
+                    data-name="Relaxed Overshirt"
+                    data-price="96">
+
+                    <a href="product.html?id=2"
+                        class="product-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1000&q=85"
+                            alt="Relaxed Overshirt">
+
+                        <span class="product-tag">
+                            NEW
+                        </span>
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <div>
+                            <h3>
+                                Relaxed Overshirt
+                            </h3>
+
+                            <p>
+                                Clothing
+                            </p>
+                        </div>
+
+                        <strong>
+                            $96
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="add-cart"
+                        data-id="2"
+                        data-name="Relaxed Overshirt"
+                        data-price="96"
+                        data-image="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1000&q=85">
+
+                        ADD TO CART
+                        <span>+</span>
+
+                    </button>
+
+                </article>
+
+
+                <!-- 03 -->
+
+                <article
+                    class="product-card shop-product-card"
+                    data-category="footwear"
+                    data-name="Minimal Runner"
+                    data-price="125">
+
+                    <a href="product.html?id=3"
+                        class="product-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85"
+                            alt="Minimal Runner">
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <div>
+                            <h3>
+                                Minimal Runner
+                            </h3>
+
+                            <p>
+                                Footwear
+                            </p>
+                        </div>
+
+                        <strong>
+                            $125
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="add-cart"
+                        data-id="3"
+                        data-name="Minimal Runner"
+                        data-price="125"
+                        data-image="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85">
+
+                        ADD TO CART
+                        <span>+</span>
+
+                    </button>
+
+                </article>
+
+
+                <!-- 04 -->
+
+                <article
+                    class="product-card shop-product-card"
+                    data-category="clothing"
+                    data-name="Classic Linen Shirt"
+                    data-price="82">
+
+                    <a href="product.html?id=4"
+                        class="product-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1000&q=85"
+                            alt="Classic Linen Shirt">
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <div>
+                            <h3>
+                                Classic Linen Shirt
+                            </h3>
+
+                            <p>
+                                Clothing
+                            </p>
+                        </div>
+
+                        <strong>
+                            $82
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="add-cart"
+                        data-id="4"
+                        data-name="Classic Linen Shirt"
+                        data-price="82"
+                        data-image="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1000&q=85">
+
+                        ADD TO CART
+                        <span>+</span>
+
+                    </button>
+
+                </article>
+
+
+                <!-- 05 -->
+
+                <article
+                    class="product-card shop-product-card"
+                    data-category="accessories"
+                    data-name="Leather Crossbody Bag"
+                    data-price="110">
+
+                    <a href="product.html?id=5"
+                        class="product-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1000&q=85"
+                            alt="Leather Crossbody Bag">
+
+                        <span class="product-tag">
+                            NEW
+                        </span>
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <div>
+                            <h3>
+                                Leather Crossbody Bag
+                            </h3>
+
+                            <p>
+                                Accessories
+                            </p>
+                        </div>
+
+                        <strong>
+                            $110
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="add-cart"
+                        data-id="5"
+                        data-name="Leather Crossbody Bag"
+                        data-price="110"
+                        data-image="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1000&q=85">
+
+                        ADD TO CART
+                        <span>+</span>
+
+                    </button>
+
+                </article>
+
+
+                <!-- 06 -->
+
+                <article
+                    class="product-card shop-product-card"
+                    data-category="footwear"
+                    data-name="Classic White Sneaker"
+                    data-price="115">
+
+                    <a href="product.html?id=6"
+                        class="product-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=85"
+                            alt="Classic White Sneaker">
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <div>
+                            <h3>
+                                Classic White Sneaker
+                            </h3>
+
+                            <p>
+                                Footwear
+                            </p>
+                        </div>
+
+                        <strong>
+                            $115
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="add-cart"
+                        data-id="6"
+                        data-name="Classic White Sneaker"
+                        data-price="115"
+                        data-image="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=85">
+
+                        ADD TO CART
+                        <span>+</span>
+
+                    </button>
+
+                </article>
+
+
+                <!-- 07 -->
+
+                <article
+                    class="product-card shop-product-card"
+                    data-category="clothing"
+                    data-name="Relaxed Knit Sweater"
+                    data-price="105">
+
+                    <a href="product.html?id=7"
+                        class="product-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1611312449412-6cefac5dc3e4?auto=format&fit=crop&w=1000&q=85"
+                            alt="Relaxed Knit Sweater">
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <div>
+                            <h3>
+                                Relaxed Knit Sweater
+                            </h3>
+
+                            <p>
+                                Clothing
+                            </p>
+                        </div>
+
+                        <strong>
+                            $105
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="add-cart"
+                        data-id="7"
+                        data-name="Relaxed Knit Sweater"
+                        data-price="105"
+                        data-image="https://images.unsplash.com/photo-1611312449412-6cefac5dc3e4?auto=format&fit=crop&w=1000&q=85">
+
+                        ADD TO CART
+                        <span>+</span>
+
+                    </button>
+
+                </article>
+
+
+                <!-- 08 -->
+
+                <article
+                    class="product-card shop-product-card"
+                    data-category="accessories"
+                    data-name="Minimal Leather Watch"
+                    data-price="145">
+
+                    <a href="product.html?id=8"
+                        class="product-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1000&q=85"
+                            alt="Minimal Leather Watch">
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <div>
+                            <h3>
+                                Minimal Leather Watch
+                            </h3>
+
+                            <p>
+                                Accessories
+                            </p>
+                        </div>
+
+                        <strong>
+                            $145
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="add-cart"
+                        data-id="8"
+                        data-name="Minimal Leather Watch"
+                        data-price="145"
+                        data-image="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1000&q=85">
+
+                        ADD TO CART
+                        <span>+</span>
+
+                    </button>
+
+                </article>
+
+
+                <!-- 09 -->
+
+                <article
+                    class="product-card shop-product-card"
+                    data-category="clothing"
+                    data-name="Oversized Premium Hoodie"
+                    data-price="89">
+
+                    <a href="product.html?id=9"
+                        class="product-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85"
+                            alt="Oversized Premium Hoodie">
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <div>
+                            <h3>
+                                Oversized Premium Hoodie
+                            </h3>
+
+                            <p>
+                                Clothing
+                            </p>
+                        </div>
+
+                        <strong>
+                            $89
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="add-cart"
+                        data-id="9"
+                        data-name="Oversized Premium Hoodie"
+                        data-price="89"
+                        data-image="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85">
+
+                        ADD TO CART
+                        <span>+</span>
+
+                    </button>
+
+                </article>
+
+
+                <!-- 10 -->
+
+                <article
+                    class="product-card shop-product-card"
+                    data-category="footwear"
+                    data-name="Urban Canvas Shoe"
+                    data-price="92">
+
+                    <a href="product.html?id=10"
+                        class="product-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1000&q=85"
+                            alt="Urban Canvas Shoe">
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <div>
+                            <h3>
+                                Urban Canvas Shoe
+                            </h3>
+
+                            <p>
+                                Footwear
+                            </p>
+                        </div>
+
+                        <strong>
+                            $92
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="add-cart"
+                        data-id="10"
+                        data-name="Urban Canvas Shoe"
+                        data-price="92"
+                        data-image="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1000&q=85">
+
+                        ADD TO CART
+                        <span>+</span>
+
+                    </button>
+
+                </article>
+
+
+                <!-- 11 -->
+
+                <article
+                    class="product-card shop-product-card"
+                    data-category="accessories"
+                    data-name="Classic Sunglasses"
+                    data-price="75">
+
+                    <a href="product.html?id=11"
+                        class="product-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1000&q=85"
+                            alt="Classic Sunglasses">
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <div>
+                            <h3>
+                                Classic Sunglasses
+                            </h3>
+
+                            <p>
+                                Accessories
+                            </p>
+                        </div>
+
+                        <strong>
+                            $75
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="add-cart"
+                        data-id="11"
+                        data-name="Classic Sunglasses"
+                        data-price="75"
+                        data-image="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1000&q=85">
+
+                        ADD TO CART
+                        <span>+</span>
+
+                    </button>
+
+                </article>
+
+
+                <!-- 12 -->
+
+                <article
+                    class="product-card shop-product-card"
+                    data-category="clothing"
+                    data-name="Essential Denim Jacket"
+                    data-price="118">
+
+                    <a href="product.html?id=12"
+                        class="product-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=1000&q=85"
+                            alt="Essential Denim Jacket">
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <div>
+                            <h3>
+                                Essential Denim Jacket
+                            </h3>
+
+                            <p>
+                                Clothing
+                            </p>
+                        </div>
+
+                        <strong>
+                            $118
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="add-cart"
+                        data-id="12"
+                        data-name="Essential Denim Jacket"
+                        data-price="118"
+                        data-image="https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=1000&q=85">
+
+                        ADD TO CART
+                        <span>+</span>
+
+                    </button>
+
+                </article>
+
+            </div>
+
+
+            <div class="no-products"
+                id="noProducts">
+
+                No products found.
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="container footer-grid">
+
+        <div class="footer-brand">
+
+            <a href="index.html"
+                class="logo">
+                LUMORA
+            </a>
+
+            <p>
+                Modern essentials designed
+                for everyday living.
+            </p>
+
+            <div class="social-links">
+
+                <a href="#">IG</a>
+                <a href="#">FB</a>
+                <a href="#">PIN</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>SHOP</h4>
+
+            <a href="shop.html">
+                All Products
+            </a>
+
+            <a href="shop.html?category=clothing">
+                Clothing
+            </a>
+
+            <a href="shop.html?category=footwear">
+                Footwear
+            </a>
+
+            <a href="shop.html?category=accessories">
+                Accessories
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>COMPANY</h4>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+            <a href="#">
+                Shipping
+            </a>
+
+            <a href="#">
+                Returns
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>SUPPORT</h4>
+
+            <a href="#">
+                FAQ
+            </a>
+
+            <a href="#">
+                Privacy
+            </a>
+
+            <a href="#">
+                Terms
+            </a>
+
+            <a href="mailto:hello@lumora.com">
+                hello@lumora.com
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="container footer-bottom">
+
+        <p>
+            © 2026 LUMORA. All rights reserved.
+        </p>
+
+        <p>
+            Concept project by Apex Tech Lab.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

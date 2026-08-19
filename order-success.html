@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Confirmed | LUMORA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">LUMORA</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </header>
+
+
+    <!-- SUCCESS SECTION -->
+    <main class="order-success">
+
+        <div class="success-box">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <p class="success-label">ORDER CONFIRMED</p>
+
+            <h1>Thank You<br>For Your Order.</h1>
+
+            <p class="success-text">
+                Your order has been successfully placed.
+                We've received your order details and will
+                begin processing it shortly.
+            </p>
+
+            <div class="order-number">
+                <span>ORDER NUMBER</span>
+                <strong id="orderNumber">#LUM-000000</strong>
+            </div>
+
+            <div class="success-buttons">
+                <a href="shop.html" class="btn primary-btn">
+                    Continue Shopping
+                </a>
+
+                <a href="index.html" class="btn secondary-btn">
+                    Back to Home
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+                <h3>LUMORA</h3>
+                <p>
+                    Timeless essentials designed
+                    for modern living.
+                </p>
+            </div>
+
+            <div>
+                <p>© 2026 LUMORA. All rights reserved.</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- PAGE JS -->
+    <script>
+        const orderNumber = localStorage.getItem("lumoraOrderNumber");
+
+        if (orderNumber) {
+            document.getElementById("orderNumber").textContent = orderNumber;
+        } else {
+            const randomNumber = Math.floor(100000 + Math.random() * 900000);
+            const generatedOrder = "#LUM-" + randomNumber;
+
+            document.getElementById("orderNumber").textContent = generatedOrder;
+
+            localStorage.setItem("lumoraOrderNumber", generatedOrder);
+        }
+
+        // Clear cart after successful order
+        localStorage.removeItem("cart");
+    </script>
+
+</body>
+</html>
